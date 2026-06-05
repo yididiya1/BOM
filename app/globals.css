@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream text-ink font-body antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-bold tracking-tight;
+  }
+  ::selection {
+    @apply bg-berry text-cream;
+  }
+}
+
+@layer components {
+  /* Hard-edged brutalist box */
+  .brutal-box {
+    @apply border-3 border-ink shadow-brutal bg-paper;
+  }
+  /* A pill/tag */
+  .brutal-tag {
+    @apply inline-flex items-center gap-2 border-3 border-ink bg-paper px-3 py-1 text-sm font-bold uppercase tracking-wide shadow-brutal-sm;
+  }
+  /* Section label kicker */
+  .kicker {
+    @apply inline-block border-3 border-ink bg-ink px-3 py-1 text-xs font-extrabold uppercase tracking-[0.2em] text-cream;
+  }
+  /* Highlight marker effect */
+  .marker {
+    @apply bg-clay px-1 text-paper;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+}
+
+/* Subtle dotted-grid texture for backgrounds */
+.bg-dots {
+  background-image: radial-gradient(#14121022 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
