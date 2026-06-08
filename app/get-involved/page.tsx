@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Section, Kicker, PageHeader, Button } from "@/components/ui";
+import ContactForm from "@/components/ContactForm";
 
 export const metadata: Metadata = {
   title: "Get Involved — Black Owned Maine",
@@ -15,6 +16,7 @@ const ways = [
     title: "List your business",
     body: "Join the Maine Business Directory and connect with customers, partners, and opportunities statewide.",
     cta: "Add your business",
+    href: "#contact",
   },
   {
     id: "nominate",
@@ -23,6 +25,7 @@ const ways = [
     title: "Nominate a story",
     body: "Know an entrepreneur with a story to tell? Nominate them for Standing On Bidness or a business spotlight.",
     cta: "Nominate someone",
+    href: "#contact",
   },
   {
     id: "partner",
@@ -31,6 +34,7 @@ const ways = [
     title: "Partner with us",
     body: "Funders, institutions, and community organizations — let's build pathways to opportunity together.",
     cta: "Start a conversation",
+    href: "#contact",
   },
   {
     id: "donate",
@@ -39,6 +43,7 @@ const ways = [
     title: "Support the work",
     body: "Your support fuels visibility, innovation, and community-led growth for entrepreneurs across Maine.",
     cta: "Donate",
+    href: "https://givebutter.com/bom-donor-form",
   },
 ];
 
@@ -75,7 +80,10 @@ export default function GetInvolved() {
                 <h2 className="text-2xl font-bold">{w.title}</h2>
                 <p className="mt-2 flex-1 font-medium text-ink/80">{w.body}</p>
                 <a
-                  href="#contact"
+                  href={w.href}
+                  {...(w.href.startsWith("http")
+                    ? { target: "_blank", rel: "noreferrer" }
+                    : {})}
                   className="mt-5 self-start border-3 border-ink bg-peach px-5 py-2.5 text-sm font-bold uppercase tracking-wide shadow-brutal-sm transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none"
                 >
                   {w.cta} →
@@ -102,10 +110,10 @@ export default function GetInvolved() {
               <div className="flex items-center gap-3 border-3 border-ink bg-paper p-4 shadow-brutal-sm">
                 <span className="text-xl">✉</span>
                 <a
-                  href="mailto:hello@blackownedmaine.com"
+                  href="mailto:rose@blackownedmaine.com"
                   className="font-bold hover:text-clay"
                 >
-                  hello@blackownedmaine.com
+                  rose@blackownedmaine.com
                 </a>
               </div>
               <div className="flex items-center gap-3 border-3 border-ink bg-paper p-4 shadow-brutal-sm">
@@ -116,52 +124,7 @@ export default function GetInvolved() {
           </div>
 
           <div className="lg:col-span-7">
-            {/* Static form — wire to Formspree, Resend, or a route handler. */}
-            <form
-              action="#"
-              className="border-3 border-ink bg-paper p-6 shadow-brutal-lg sm:p-8"
-            >
-              <div className="grid gap-5 sm:grid-cols-2">
-                <Field label="Name" name="name" />
-                <Field label="Email" name="email" type="email" />
-              </div>
-              <div className="mt-5">
-                <label className="block">
-                  <span className="text-sm font-extrabold uppercase tracking-[0.2em]">
-                    I&apos;m reaching out as
-                  </span>
-                  <select
-                    name="role"
-                    className="mt-2 w-full border-3 border-ink bg-cream px-4 py-3 text-base font-medium outline-none focus:bg-lilac"
-                  >
-                    <option>An entrepreneur</option>
-                    <option>A storyteller / nominator</option>
-                    <option>A potential partner</option>
-                    <option>A supporter</option>
-                    <option>Something else</option>
-                  </select>
-                </label>
-              </div>
-              <div className="mt-5">
-                <label className="block">
-                  <span className="text-sm font-extrabold uppercase tracking-[0.2em]">
-                    Message
-                  </span>
-                  <textarea
-                    name="message"
-                    rows={5}
-                    placeholder="How can we connect?"
-                    className="mt-2 w-full border-3 border-ink bg-cream px-4 py-3 text-base font-medium outline-none focus:bg-lilac focus:placeholder:text-ink/60"
-                  />
-                </label>
-              </div>
-              <button
-                type="submit"
-                className="mt-6 w-full border-3 border-ink bg-clay px-6 py-4 text-base font-bold uppercase tracking-wide text-paper shadow-brutal transition-all hover:translate-x-1 hover:translate-y-1 hover:shadow-none sm:w-auto"
-              >
-                Send message →
-              </button>
-            </form>
+            <ContactForm />
           </div>
         </div>
       </Section>
@@ -175,34 +138,11 @@ export default function GetInvolved() {
               Get stories & opportunities in your inbox.
             </h2>
           </div>
-          <Button href="mailto:hello@blackownedmaine.com?subject=Newsletter%20signup" color="clay">
+          <Button href="mailto:rose@blackownedmaine.com?subject=Newsletter%20signup" color="clay">
             Join the newsletter →
           </Button>
         </div>
       </Section>
     </>
-  );
-}
-
-function Field({
-  label,
-  name,
-  type = "text",
-}: {
-  label: string;
-  name: string;
-  type?: string;
-}) {
-  return (
-    <label className="block">
-      <span className="text-sm font-extrabold uppercase tracking-[0.2em]">
-        {label}
-      </span>
-      <input
-        type={type}
-        name={name}
-        className="mt-2 w-full border-3 border-ink bg-cream px-4 py-3 text-base font-medium outline-none focus:bg-lilac"
-      />
-    </label>
   );
 }

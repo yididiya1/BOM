@@ -100,10 +100,10 @@ export default function Footer() {
             <ul className="mt-4 space-y-2 text-sm font-medium text-cream/90">
               <li>
                 <a
-                  href="mailto:hello@blackownedmaine.com"
+                  href="mailto:rose@blackownedmaine.com"
                   className="hover:text-clay hover:underline"
                 >
-                  hello@blackownedmaine.com
+                  rose@blackownedmaine.com
                 </a>
               </li>
               <li>

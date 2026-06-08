@@ -52,12 +52,14 @@ export default function Nav() {
               </Link>
             );
           })}
-          <Link
-            href="/get-involved#donate"
+          <a
+            href="https://givebutter.com/bom-donor-form"
+            target="_blank"
+            rel="noreferrer"
             className="ml-2 border-3 border-ink bg-plum px-4 py-2 text-sm font-bold uppercase tracking-wide text-paper shadow-brutal-sm transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none"
           >
             Donate
-          </Link>
+          </a>
         </nav>
 
         {/* Mobile toggle */}
@@ -86,13 +88,15 @@ export default function Nav() {
                 {l.label}
               </Link>
             ))}
-            <Link
-              href="/get-involved#donate"
+            <a
+              href="https://givebutter.com/bom-donor-form"
+              target="_blank"
+              rel="noreferrer"
               onClick={() => setOpen(false)}
               className="border-3 border-ink bg-plum px-4 py-3 text-base font-bold uppercase tracking-wide text-paper"
             >
               Donate
-            </Link>
+            </a>
           </div>
         </nav>
       )}

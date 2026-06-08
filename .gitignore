@@ -3,7 +3,11 @@
 /out/
 /build
 *.pem
-.env*.local
+# Env files (never commit secrets); keep the example template
+.env
+.env.*
+!.env.local.example
+!.env.example
 .DS_Store
 *.tsbuildinfo
 next-env.d.ts

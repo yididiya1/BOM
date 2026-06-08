@@ -56,9 +56,11 @@ Most content is plain data arrays at the top of each page file — edit those to
 
 - `app/directory/DirectoryClient.tsx` — `BUSINESSES` array (wire to a CMS or database)
 - `app/stories/page.tsx` — `stories` array + embed real videos
-- `app/get-involved/page.tsx` — the contact `<form>` posts to `#`; connect it to
-  Formspree, Resend, or a Next.js route handler. Update the donate link.
-- Social links and `hello@blackownedmaine.com` in `components/Footer.tsx`
+- **Contact form** ([components/ContactForm.tsx](components/ContactForm.tsx)) is wired to
+  **Formspree**. To activate it: sign up at https://formspree.io, create a form, copy
+  `.env.local.example` to `.env.local`, and set `NEXT_PUBLIC_FORMSPREE_FORM_ID` to your
+  form ID. Until that's set, the form shows a "not configured yet" message on submit.
+- Social links and `rose@blackownedmaine.com` in `components/Footer.tsx`
 
 ## Deploying
 
